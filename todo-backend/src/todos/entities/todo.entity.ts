@@ -1,4 +1,10 @@
-import { Entity, PrimaryGeneratedColumn, Column } from 'typeorm';
+import {
+  Entity,
+  PrimaryGeneratedColumn,
+  Column,
+  CreateDateColumn as CreatedAtColumn,
+  UpdateDateColumn as UpdatedAtColumn,
+} from 'typeorm';
 
 @Entity()
 export class Todo {
@@ -11,9 +17,9 @@ export class Todo {
   @Column({ default: false })
   isDone: boolean;
 
-  @Column({ default: () => 'CURRENT_TIMESTAMP', onUpdate: 'CURRENT_TIMESTAMP' })
+  @CreatedAtColumn()
   createdAt: Date;
 
-  @Column({ default: () => 'CURRENT_TIMESTAMP', onUpdate: 'CURRENT_TIMESTAMP' })
+  @UpdatedAtColumn()
   updatedAt: Date;
 }

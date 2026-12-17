@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { Todo } from './entities/todo.entity.js';
@@ -18,10 +18,13 @@ export class TodosService {
   }
 
   async findOne(id: number): Promise<Todo | null> {
-    if (!id) {
-      return null;
+    const todo = await this.todosRepository.findOneBy({ id });
+
+    if (!todo) {
+      throw new NotFoundException(`Todo with id ${id} not found`);
     }
-    return this.todosRepository.findOneBy({ id });
+
+    return todo;
   }
 
   async create(todo: CreateTodoDTO): Promise<Todo> {
@@ -30,7 +33,11 @@ export class TodosService {
   }
 
   async update(id: number, todo: UpdateTodoDTO): Promise<Todo | null> {
-    const existingTodo = this.findOne(id);
+    const existingTodo = await this.findOne(id);
+
+    if (!existingTodo) {
+      throw new NotFoundException(`Todo with id ${id} not found`);
+    }
 
     const updatedTodo = Object.assign(existingTodo, todo);
 
@@ -40,8 +47,11 @@ export class TodosService {
   async remove(id: number) {
     const selectedTodo = await this.findOne(id);
     if (!selectedTodo) {
-      return null;
+      throw new NotFoundException(`Todo with id ${id} not found`);
     }
-    return this.todosRepository.remove(selectedTodo);
+    return {
+      message: 'Todo deleted successfully',
+      data: this.todosRepository.remove(selectedTodo),
+    };
   }
 }

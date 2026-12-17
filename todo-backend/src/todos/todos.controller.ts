@@ -37,11 +37,6 @@ export class TodosController {
 
   @Delete(':id')
   async remove(@Param('id') id: number) {
-    const deletedTodo = await this.todosService.remove(id);
-    if (!deletedTodo) {
-      throw new NotFoundException(`Todo with ID ${id} not found`);
-    }
-
-    return { message: 'Todo deleted successfully', data: deletedTodo };
+    return this.todosService.remove(id);
   }
 }

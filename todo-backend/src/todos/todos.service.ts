@@ -2,6 +2,7 @@ import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { Todo } from './entities/todo.entity.js';
+import { CreateTodoDTO } from './dto/create-todo.dto.js';
 
 @Injectable()
 export class TodosService {
@@ -17,5 +18,10 @@ export class TodosService {
 
   async findOne(id: number): Promise<Todo | null> {
     return this.todosRepository.findOneBy({ id });
+  }
+
+  async create(todo: CreateTodoDTO): Promise<Todo> {
+    const newTodo = this.todosRepository.create(todo);
+    return this.todosRepository.save(newTodo);
   }
 }

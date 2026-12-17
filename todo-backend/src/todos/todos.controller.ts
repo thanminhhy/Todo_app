@@ -1,7 +1,8 @@
-import { Controller, Get, Post, Body } from '@nestjs/common';
+import { Controller, Get, Post, Body, Param, Patch } from '@nestjs/common';
 import { TodosService } from './todos.service.js';
 import { Todo } from './entities/todo.entity.js';
 import { CreateTodoDTO } from './dto/create-todo.dto.js';
+import { UpdateTodoDTO } from './dto/update-todo.dto.js';
 
 @Controller('todos')
 export class TodosController {
@@ -15,5 +16,13 @@ export class TodosController {
   @Post()
   async create(@Body() todo: CreateTodoDTO): Promise<Todo> {
     return this.todosService.create(todo);
+  }
+
+  @Patch(':id')
+  async update(
+    @Param('id') id: number,
+    @Body() todo: UpdateTodoDTO,
+  ): Promise<Todo | null> {
+    return this.todosService.update(id, todo);
   }
 }

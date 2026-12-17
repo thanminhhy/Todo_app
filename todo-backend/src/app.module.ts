@@ -24,6 +24,7 @@ import { TodosModule } from './todos/todos.module.js';
         database: configService.get('DB_NAME'),
         autoLoadEntities: true,
         synchronize: true,
+        // logging: true,
       }),
     }),
   ],

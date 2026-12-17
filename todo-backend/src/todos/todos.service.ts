@@ -18,6 +18,9 @@ export class TodosService {
   }
 
   async findOne(id: number): Promise<Todo | null> {
+    if (!id) {
+      return null;
+    }
     return this.todosRepository.findOneBy({ id });
   }
 
@@ -27,14 +30,18 @@ export class TodosService {
   }
 
   async update(id: number, todo: UpdateTodoDTO): Promise<Todo | null> {
-    const existingTodo = await this.todosRepository.findOneBy({ id });
-
-    if (!existingTodo) {
-      return null;
-    }
+    const existingTodo = this.findOne(id);
 
     const updatedTodo = Object.assign(existingTodo, todo);
 
     return this.todosRepository.save(updatedTodo);
+  }
+
+  async remove(id: number) {
+    const selectedTodo = await this.findOne(id);
+    if (!selectedTodo) {
+      return null;
+    }
+    return this.todosRepository.remove(selectedTodo);
   }
 }

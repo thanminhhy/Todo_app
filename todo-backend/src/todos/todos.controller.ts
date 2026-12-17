@@ -1,4 +1,13 @@
-import { Controller, Get, Post, Body, Param, Patch } from '@nestjs/common';
+import {
+  Controller,
+  Get,
+  Post,
+  Body,
+  Param,
+  Patch,
+  Delete,
+  NotFoundException,
+} from '@nestjs/common';
 import { TodosService } from './todos.service.js';
 import { Todo } from './entities/todo.entity.js';
 import { CreateTodoDTO } from './dto/create-todo.dto.js';
@@ -24,5 +33,15 @@ export class TodosController {
     @Body() todo: UpdateTodoDTO,
   ): Promise<Todo | null> {
     return this.todosService.update(id, todo);
+  }
+
+  @Delete(':id')
+  async remove(@Param('id') id: number) {
+    const deletedTodo = await this.todosService.remove(id);
+    if (!deletedTodo) {
+      throw new NotFoundException(`Todo with ID ${id} not found`);
+    }
+
+    return { message: 'Todo deleted successfully', data: deletedTodo };
   }
 }

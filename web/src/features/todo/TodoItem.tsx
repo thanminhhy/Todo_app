@@ -5,14 +5,15 @@ import './TodoItem.css'
 interface TodoItemProps{
     todo: Todo;
     onToggle: (todo: Todo) => void;
-    onEdit: (id:number, title:string) => void
+    onEdit: (id:number, title:string) => void;
+    onDelete: (id:number) => void;
 }
 
 
 //props = {todo: { id: 1, title: "Đi học", isDone: false }}
 // TodoItemProps = {todo: Todo}
 //{todo} : {todo:Todo}
-function TodoItem({todo, onToggle, onEdit}: TodoItemProps){
+function TodoItem({todo, onToggle, onEdit, onDelete}: TodoItemProps){
     const [isEditing, setIsEditing] = useState(false);
     const [editTitle, setEditTitle] = useState(todo.title);
 
@@ -58,7 +59,7 @@ function TodoItem({todo, onToggle, onEdit}: TodoItemProps){
           </>)
         :
         (
-                 <>
+          <>
             <button
               type="button"
               className="btn-edit"
@@ -69,7 +70,7 @@ function TodoItem({todo, onToggle, onEdit}: TodoItemProps){
             <button
               type="button"
               className="btn-delete"
-              
+              onClick={()=> onDelete(todo.id)}
             >
               Xóa
             </button>

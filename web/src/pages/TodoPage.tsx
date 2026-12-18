@@ -1,13 +1,32 @@
 import TodoForm from "../features/todo/TodoForm";
 import TodoItem from "../features/todo/TodoItem";
+import {useEffect, useState} from "react";
+import { createTodo, getTodo } from "../services/todoApi";
+import type {Todo} from "../services/todoApi"
 
 function TodoPage(){
+    const [todos, setTodos] = useState<Todo[]>([]);
+    const handleAddTodo = async (title:string) => {
+        const newTodo = await createTodo(title)
+
+        setTodos((current)=>[...current, newTodo])
+    };
+
+    useEffect( () =>  {
+        const fetchTodos = async() => {
+            const data = await getTodo();
+
+            setTodos(data);
+        }
+
+        fetchTodos();
+    },[])
     return <>
     <div className="header">
         <h1>Việc cần làm</h1>
         <p>Todo App có thể thêm, sửa, đọc, xoá danh sách các việc cần làm</p>
     </div>
-    <TodoForm/>
+    <TodoForm onAdd={handleAddTodo}/>
     {/* Hàng lọc + bộ đếm */}
     <div className="todo-toolbar">
     <div className="todo-filters">
@@ -27,7 +46,10 @@ function TodoPage(){
 
     {/* Vùng danh sách (tạm hiện trạng thái trống) */}
     <div className="todo-list">
-    <p className="todo-empty">Không có việc nào.</p>
+        {todos.length === 0 
+        ? (<p className="todo-empty">Không có việc nào.</p>)
+        : (todos.map((todo)=> (<TodoItem key={todo.id} todo={todo}/>)))}
+    
     </div>
     </>
     

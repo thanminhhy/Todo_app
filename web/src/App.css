@@ -182,3 +182,60 @@
     border-right-color: var(--border);
   }
 }
+
+/* Hàng lọc */
+.todo-toolbar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.todo-filters {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.filter-btn {
+  padding: 6px 14px;
+  border-radius: 9999px;
+  border: 1px solid #d8dee9;
+  background-color: #ffffff;
+  color: #475569;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.filter-btn:hover {
+  border-color: #94a3b8;
+  color: #0f172a;
+}
+
+.filter-btn.active {
+  background-color: #0b2253;
+  border-color: #0b2253;
+  color: #ffffff;
+}
+
+.todo-count {
+  font-size: 13px;
+  color: #64748b;
+  white-space: nowrap;
+}
+
+/* Vùng danh sách */
+.todo-list {
+  margin-top: 12px;
+}
+
+.todo-empty {
+  text-align: center;
+  color: #64748b;
+  font-size: 14px;
+  padding: 36px 0;
+  margin: 0;
+}

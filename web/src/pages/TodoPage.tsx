@@ -29,6 +29,13 @@ function TodoPage(){
         )
     }
 
+    const handleEdit = async (id:number, title:string)=>{
+        const updated = await updateTodo(id,{title});
+        setTodos((current)=> 
+            current.map((item)=>(item.id === updated.id ? updated : item))
+        )
+    }
+
     useEffect( () =>  {
         const fetchTodos = async() => {
             const data = await getTodo();
@@ -68,14 +75,14 @@ function TodoPage(){
         </button>
     </div>
 
-    <span className="todo-count">Còn 0 việc</span>
+
     </div>
 
     {/* Vùng danh sách (tạm hiện trạng thái trống) */}
     <div className="todo-list">
         {filteredTodos.length === 0 
         ? (<p className="todo-empty">Không có việc nào.</p>)
-        : (filteredTodos.map((todo)=> (<TodoItem key={todo.id} todo={todo} onToggle={handleToggle}/> )))}
+        : (filteredTodos.map((todo)=> (<TodoItem key={todo.id} todo={todo} onEdit={handleEdit} onToggle={handleToggle}/> )))}
     
     </div>
     </>

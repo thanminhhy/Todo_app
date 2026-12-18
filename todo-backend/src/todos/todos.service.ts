@@ -14,7 +14,9 @@ export class TodosService {
     private todosRepository: Repository<Todo>,
   ) {}
   async findAll(): Promise<Todo[]> {
-    return this.todosRepository.find();
+    return this.todosRepository.find({
+      order: { createdAt: 'desc' },
+    });
   }
 
   async findOne(id: number): Promise<Todo | null> {

@@ -1,7 +1,7 @@
 import TodoForm from "../features/todo/TodoForm";
 import TodoItem from "../features/todo/TodoItem";
 import {useEffect, useState} from "react";
-import { createTodo, getTodo } from "../services/todoApi";
+import { createTodo, getTodo, updateTodo } from "../services/todoApi";
 import type {Todo} from "../services/todoApi"
 
 function TodoPage(){
@@ -11,6 +11,14 @@ function TodoPage(){
 
         setTodos((current)=>[...current, newTodo])
     };
+
+    const handleToggle = async(todo:Todo)=>{
+        const updated = await updateTodo(todo.id, {isDone: !todo.isDone})
+        console.log(updated);
+        setTodos((current)=> 
+            current.map((item)=>(item.id === updated.id ? updated : item))
+        )
+    }
 
     useEffect( () =>  {
         const fetchTodos = async() => {
@@ -48,7 +56,7 @@ function TodoPage(){
     <div className="todo-list">
         {todos.length === 0 
         ? (<p className="todo-empty">Không có việc nào.</p>)
-        : (todos.map((todo)=> (<TodoItem key={todo.id} todo={todo}/>)))}
+        : (todos.map((todo)=> (<TodoItem key={todo.id} todo={todo} onToggle={handleToggle}/> )))}
     
     </div>
     </>

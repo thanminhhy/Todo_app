@@ -32,3 +32,19 @@ export async function getTodo(): Promise<Todo[]> {
   }
   return response.json();
 }
+
+export async function updateTodo(
+  id: number,
+  todo: Partial<Pick<Todo, "title" | "isDone">>,
+): Promise<Todo> {
+  const response = await fetch(`${API_URL}/${id}`, {
+    method: "PATCH",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(todo),
+  });
+
+  if (!response.ok) {
+    throw new Error("Không thể update todo");
+  }
+  return response.json();
+}

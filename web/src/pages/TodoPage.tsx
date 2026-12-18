@@ -6,6 +6,15 @@ import type {Todo} from "../services/todoApi"
 
 function TodoPage(){
     const [todos, setTodos] = useState<Todo[]>([]);
+    const [filter, setFilter] = useState<'all'|'undone'|'done'>('all');
+
+    const filteredTodos = todos.filter((todo)=>{
+        if(filter === "undone") return !todo.isDone;
+        if(filter ==="done") return todo.isDone;
+
+        return true;
+    })
+
     const handleAddTodo = async (title:string) => {
         const newTodo = await createTodo(title)
 
@@ -14,7 +23,7 @@ function TodoPage(){
 
     const handleToggle = async(todo:Todo)=>{
         const updated = await updateTodo(todo.id, {isDone: !todo.isDone})
-        console.log(updated);
+        console.log(filteredTodos)
         setTodos((current)=> 
             current.map((item)=>(item.id === updated.id ? updated : item))
         )
@@ -26,7 +35,6 @@ function TodoPage(){
 
             setTodos(data);
         }
-
         fetchTodos();
     },[])
     return <>
@@ -38,13 +46,24 @@ function TodoPage(){
     {/* Hàng lọc + bộ đếm */}
     <div className="todo-toolbar">
     <div className="todo-filters">
-        <button type="button" className="filter-btn active">
+        <button 
+        type="button" 
+        className={filter === 'all' ? 'filter-btn active' : 'filter-btn'}
+        onClick ={()=>setFilter('all')}
+        >
         Tất cả
         </button>
-        <button type="button" className="filter-btn">
+
+        <button 
+        type="button" 
+        className={filter === 'undone' ? 'filter-btn active' : 'filter-btn'}
+        onClick={()=>setFilter('undone')}
+        >
         Chưa xong
         </button>
-        <button type="button" className="filter-btn">
+        <button type="button" 
+        className={filter === 'done' ? 'filter-btn active' : 'filter-btn'}
+        onClick={()=>setFilter('done')}>
         Đã xong
         </button>
     </div>
@@ -54,9 +73,9 @@ function TodoPage(){
 
     {/* Vùng danh sách (tạm hiện trạng thái trống) */}
     <div className="todo-list">
-        {todos.length === 0 
+        {filteredTodos.length === 0 
         ? (<p className="todo-empty">Không có việc nào.</p>)
-        : (todos.map((todo)=> (<TodoItem key={todo.id} todo={todo} onToggle={handleToggle}/> )))}
+        : (filteredTodos.map((todo)=> (<TodoItem key={todo.id} todo={todo} onToggle={handleToggle}/> )))}
     
     </div>
     </>
